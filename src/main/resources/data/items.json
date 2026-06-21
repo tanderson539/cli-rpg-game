@@ -1,0 +1,471 @@
+{
+  "items": [
+    {
+      "item_id": "coin_gold",
+      "item_type": "CURRENCY",
+      "item_name": "Gold Coin",
+      "item_description": "A shiny gold coin.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 0
+        }
+      ]
+    },
+    {
+      "item_id": "coin_silver",
+      "item_type": "CURRENCY",
+      "item_name": "Silver Coin",
+      "item_description": "A shiny silver coin.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 0
+        }
+      ]
+    },
+    {
+      "item_id": "coin_copper",
+      "item_type": "CURRENCY",
+      "item_name": "Copper Coin",
+      "item_description": "A shiny copper coin.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 0
+        }
+      ]
+    },
+    {
+      "item_id": "ingot_copper",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Copper Ingot",
+      "item_description": "A bar of refined copper, used for crafting various items.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "ingot_iron",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Iron Ingot",
+      "item_description": "A bar of refined iron, used for crafting various items.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "ingot_steel",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Steel Ingot",
+      "item_description": "A bar of refined steel, used for crafting various items.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "ingot_gold",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Gold Ingot",
+      "item_description": "A bar of refined gold, used for crafting various items.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "log_oak",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Oak Log",
+      "item_description": "A log from an oak tree.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "log_birch",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Birch Log",
+      "item_description": "A log from a birch tree.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "log_willow",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Willow Log",
+      "item_description": "A log from a willow tree.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "log_teak",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Teak Log",
+      "item_description": "A log from a teak tree.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "log_maple",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Maple Log",
+      "item_description": "A log from a maple tree.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "log_pine",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Pine Log",
+      "item_description": "A log from a pine tree.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "log_mahogany",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Mahogany Log",
+      "item_description": "A log from a mahogany tree.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "log_yew",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Yew Log",
+      "item_description": "A log from a yew tree.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "ore_copper",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Copper Ore",
+      "item_description": "Raw copper ore.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "ore_iron",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Iron Ore",
+      "item_description": "Raw iron ore.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "ore_coal",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Coal Ore",
+      "item_description": "Raw coal ore.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "ore_gold",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Gold Ore",
+      "item_description": "Raw gold ore.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "plank_oak",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Oak Plank",
+      "item_description": "A plank of oak.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "plank_birch",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Birch Plank",
+      "item_description": "A plank of birch.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "plank_willow",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Willow Plank",
+      "item_description": "A plank of willow.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "plank_teak",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Teak Plank",
+      "item_description": "A plank of teak.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "plank_maple",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Maple Plank",
+      "item_description": "A plank of maple.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "plank_pine",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Pine Plank",
+      "item_description": "A plank of pine.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "plank_mahogany",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Mahogany Plank",
+      "item_description": "A plank of mahogany.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "plank_yew",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Yew Plank",
+      "item_description": "A plank of yew.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "handle_oak",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Oak Handle",
+      "item_description": "A handle made of oak.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 32
+        }
+      ]
+    },
+    {
+      "item_id": "handle_birch",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Birch Handle",
+      "item_description": "A handle made of birch.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "stone_granite",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Granite",
+      "item_description": "A solid granite stone.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "stone_quartz",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Quartz",
+      "item_description": "A clear quartz stone.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "stone",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Stone",
+      "item_description": "A simple stone.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "stone_limestone",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Limestone",
+      "item_description": "A sedimentary rock. Not made of limes.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "stone_sandstone",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Sandstone",
+      "item_description": "A sedimentary rock.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "stone_flint",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Flint",
+      "item_description": "A hard, sedimentary rock.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "stone_marble",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Marble",
+      "item_description": "A metamorphic rock.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "stone_basalt",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Basalt",
+      "item_description": "An igneous rock.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "tool_hammer_stone",
+      "item_type": "EQUIPPABLE",
+      "item_name": "Stone Hammer",
+      "item_description": "A simple hammer made of stone.",
+      "components": [
+        {
+          "component_id": "equippable",
+          "slot": "RIGHT_HAND"
+        },
+        {
+          "component_id": "equippable",
+          "slot": "LEFT_HAND"
+        }
+      ]
+    },
+    {
+      "item_id": "station_furnace",
+      "item_type": "CRAFTING_STATION",
+      "item_name": "Furnace",
+      "item_description": "A stone furnace for smelting ores.",
+      "components": []
+    }
+  ]
+}

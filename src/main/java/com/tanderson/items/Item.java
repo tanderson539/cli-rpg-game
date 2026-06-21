@@ -1,28 +1,37 @@
 package com.tanderson.items;
 
-public abstract class Item {
-    private final String name;
-    private final boolean isStackable;
+import com.tanderson.items.components.*;
+import com.tanderson.items.components.DTOs.EquippableComponentDto;
+import com.tanderson.items.components.DTOs.RecipeComponentDto;
+import com.tanderson.items.components.DTOs.StackableComponentDto;
+import com.tanderson.util.EnumTypes;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+public class Item {
+    private final String itemId;
+    private String name;
     private String description;
+    private final EnumTypes.ItemTypes type;
+    private Map<Class<? extends ItemComponent>, ItemComponent> components = new HashMap<>();
 
-    public Item(String name, String description, boolean isStackable) {
-        this.name = name;
-        this.description = description;
-        this.isStackable = isStackable;
-    }
-
-    public Item(String name, boolean isStackable) {
-        this.name = name;
-        this.description = "";
-        this.isStackable = isStackable;
+    public Item(ItemDto dto) {
+        this.itemId = dto.getItem_id();
+        this.name = dto.getItem_name();
+        this.description = dto.getItem_desc();
+        this.type = parseItemType(dto.getItem_type());
+        this.components = this.parseComponentsFromDTO(dto.getComponents());
     }
 
     public String getName() {
         return name;
     }
 
-    public boolean isStackable() {
-        return isStackable;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getDescription() {
@@ -31,6 +40,74 @@ public abstract class Item {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getItemId() {
+        return itemId;
+    }
+
+    public EnumTypes.ItemTypes getType() {
+        return type;
+    }
+
+    public <T extends ItemComponent> Optional<T> getComponent(Class<T> type) {
+        return Optional.ofNullable(type.cast(components.get(type)));
+    }
+
+    public void addComponent(ItemComponent component) {
+        components.put(component.getClass(), component);
+    }
+
+    public void removeComponent(ItemComponent component) {
+        components.remove(component.getClass());
+    }
+
+    private Map<Class<? extends ItemComponent>, ItemComponent> parseComponentsFromDTO (List<ItemComponentDto> dtos) {
+        Map<Class<? extends ItemComponent>, ItemComponent> components = new HashMap<>();
+
+        for (ItemComponentDto dto : dtos) {
+            if (dto instanceof StackableComponentDto) {
+                components.put(StackableComponent.class, ItemComponentFactory.createFromDTO(dto));
+            }
+
+            if (dto instanceof EquippableComponentDto) {
+                components.put(EquippableComponent.class, ItemComponentFactory.createFromDTO(dto));
+            }
+
+            if (dto instanceof RecipeComponentDto) {
+                components.put(RecipeComponent.class, ItemComponentFactory.createFromDTO(dto));
+            }
+        }
+
+        return components;
+    }
+
+    public boolean hasComponent(Class<? extends ItemComponent> type) {
+        return components.containsKey(type);
+    }
+
+    public boolean isCraftable() {
+        return components.containsKey(RecipeComponent.class);
+    }
+
+    public boolean isStackable() {
+        return components.containsKey(StackableComponent.class);
+    }
+
+    public boolean isEquippable() {
+        return components.containsKey(EquippableComponent.class);
+    }
+
+    public EnumTypes.ItemTypes parseItemType(String item_type) {
+        return switch (item_type) {
+            case "CURRENCY" -> EnumTypes.ItemTypes.CURRENCY;
+            case "RAW_MATERIAL" -> EnumTypes.ItemTypes.RAW_MATERIAL;
+            case "PROCESSED_MATERIAL" -> EnumTypes.ItemTypes.PROCESSED_MATERIAL;
+            case "EQUIPPABLE" -> EnumTypes.ItemTypes.EQUIPPABLE;
+            case "QUEST_ITEM" -> EnumTypes.ItemTypes.QUEST_ITEM;
+            case "GENERIC" -> EnumTypes.ItemTypes.GENERIC;
+            default -> EnumTypes.ItemTypes.UNASSIGNED;
+        };
     }
 
     @Override
@@ -43,6 +120,6 @@ public abstract class Item {
 
     @Override
     public int hashCode() {
-        return this.name.hashCode();
+        return this.itemId.hashCode();
     }
 }

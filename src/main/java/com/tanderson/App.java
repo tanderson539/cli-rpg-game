@@ -5,8 +5,7 @@ import com.tanderson.log.LogLevel;
 
 public class App {
     public static void main(String[] args) {
-        ConsoleLogger logger = new ConsoleLogger(LogLevel.INFO);
-        Engine engine = new Engine(logger);
+        Engine engine = new Engine();
         engine.gameInit();
     }
 }

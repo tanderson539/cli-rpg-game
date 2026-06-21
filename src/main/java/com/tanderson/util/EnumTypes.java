@@ -12,5 +12,10 @@ public class EnumTypes {
     /**
      * Enum for the various equipment slots.
      */
-    public enum WearableItemSlots{HEAD, CHEST, LEGS, BOOT, GLOVES, BACK, NECK, RIGHT_HAND, LEFT_HAND, RING_1, RING_2, BAG}
+    public enum EquippableItemSlots{HEAD, CHEST, LEGS, BOOT, GLOVES, BACK, NECK, RIGHT_HAND, LEFT_HAND, RING_1, RING_2, BAG}
+
+    /**
+     * Enum for the various types of items.
+     */
+    public enum ItemTypes {CURRENCY, RAW_MATERIAL, PROCESSED_MATERIAL, EQUIPPABLE, QUEST_ITEM, GENERIC, UNASSIGNED}
 }

@@ -2,6 +2,7 @@ package com.tanderson.player;
 
 import com.tanderson.display.TextAreaAppender;
 import com.tanderson.items.Item;
+import com.tanderson.items.ItemFactory;
 import com.tanderson.items.ItemRecord;
 import com.tanderson.util.EnumTypes;
 
@@ -201,17 +202,16 @@ public class Inventory {
 
     /**
      * A more general removeItem function that, instead of inputting an index and amount, utilizes an Item object to remove.
-     * @param item Specifies which Item type to attempt to remove from the player inventory.
+     * @param item_id Specifies which Item type to attempt to remove from the player inventory.
      * @param amount Specifies the amount of the above Item to attempt to remove from the player inventory.
      */
     public void removeItem(Item item, int amount){
-
+        //if (ItemFactory.getItemDto("ore_copper").)
         if(!item.isStackable() && amount != 1){
             this.removeUnstackableItemFromInventory(item, amount);
         } else {
             this.removeStackableItemFromInventory(item, amount);
         }
-
     }
 
     /**
@@ -255,7 +255,7 @@ public class Inventory {
             Item currItem = inventorySlot.getItem();
             if (inventorySlot.isItemNull()) continue;
 
-            if (currItem.equals(item)) {
+            if (currItem.getItemId().equals(item.getItemId())) {
                 EnumTypes.ItemRemovalState state = inventorySlot.getItemRecord().removeAmount(amount);
 
                 if (state == EnumTypes.ItemRemovalState.EQUALS_ZERO) {
@@ -277,7 +277,7 @@ public class Inventory {
     public ItemRecord getItemRecord(Item item){
         for(InventorySlot slot : inventorySlots){
             if(slot.isItemNull()) continue;
-            if(slot.getItem().equals(item)){
+            if(slot.getItem().getItemId().equals(item.getItemId())){
                 return slot.getItemRecord();
             }
         }

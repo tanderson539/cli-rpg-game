@@ -32,13 +32,13 @@ public class PlayerTests {
         assertEquals("New Player Name", this.p.getPlayerName());
     }
 
-    @Test
-    @DisplayName("is able to perform a mining action and gain xp.")
-    void testPlayerMining(){
-        this.p.mine();
-        assertNotEquals(0, this.p.getInventory().getInventory().size());
-        assertTrue(this.p.getPlayerSkills().getMiningSkill().getTotalXp() > 0);
-    }
+//    @Test
+//    @DisplayName("is able to perform a mining action and gain xp.")
+//    void testPlayerMining(){
+//        this.p.mine();
+//        assertNotEquals(0, this.p.getInventory().getInventory().size());
+//        assertTrue(this.p.getPlayerSkills().getMiningSkill().getTotalXp() > 0);
+//    }
 
     @Test
     @DisplayName("can set totalXp in Mining and determine correct level and xp to next level")

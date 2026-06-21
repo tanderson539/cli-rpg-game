@@ -3,6 +3,7 @@ package com.tanderson.command.commands;
 import com.tanderson.GameContext;
 import com.tanderson.command.RegisteredCommand;
 import com.tanderson.log.LogLevel;
+import com.tanderson.log.Logger;
 import org.apache.commons.lang3.StringUtils;
 
 @RegisteredCommand(aliases = {"rand"})
@@ -18,10 +19,10 @@ public class RandCmd implements Command {
                     max = Double.parseDouble(args[1]);
                 }
             }
-            context.getLogger().info("Player ran rand command with max of: " + max);
+            Logger.info("Player ran rand command with max of: " + max);
             out += ("Rand (max possible: " + max + "):\n" + context.getRandom().genDouble(max));
         } else {
-            context.getLogger().info("Player attempted to run rand while not in Dev Mode.");
+            Logger.info("Player attempted to run rand while not in Dev Mode.");
             out += "Invalid command";
         }
         return out;

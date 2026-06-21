@@ -4,6 +4,7 @@ import com.tanderson.GameContext;
 import com.tanderson.command.RegisteredSlashCommand;
 import com.tanderson.items.ItemFactory;
 import com.tanderson.log.LogLevel;
+import com.tanderson.log.Logger;
 import org.apache.commons.lang3.StringUtils;
 
 @RegisteredSlashCommand(aliases = {"give"})
@@ -27,7 +28,7 @@ public class GiveItemCmd implements Command {
         try{
             context.getPlayer().getInventory().addItem(ItemFactory.createItem(item_id), amount);
         } catch (IllegalArgumentException e) {
-            context.getLogger().error(e.getMessage());
+            Logger.error(e.getMessage());
             return "An Item with that ID does not exist.";
         }
 

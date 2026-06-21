@@ -1,0 +1,88 @@
+{
+  "recipes": [
+    {
+      "item_id": "ingot_copper",
+      "component_id": "recipe",
+      "ingredients": [
+        {
+          "item_id": "ore_copper",
+          "amount": 2,
+          "consumed": true
+        },
+        {
+          "item_id": "ore_coal",
+          "amount": 1,
+          "consumed": true
+        }
+      ],
+      "produces": 1,
+      "crafting_time": 5,
+      "crafting_station": "station_furnace",
+      "experience_gained": 10,
+      "required_skill_level": 1
+    },
+    {
+      "item_id": "ingot_iron",
+      "component_id": "recipe",
+      "ingredients": [
+        {
+          "item_id": "ore_iron",
+          "amount": 2,
+          "consumed": true
+        },
+        {
+          "item_id": "ore_coal",
+          "amount": 1,
+          "consumed": true
+        }
+      ],
+      "produces": 1,
+      "crafting_time": 5,
+      "crafting_station": "station_furnace",
+      "experience_gained": 10,
+      "required_skill_level": 1
+    },
+    {
+      "item_id": "ingot_steel",
+      "component_id": "recipe",
+      "ingredients": [
+        {
+          "item_id": "ore_iron",
+          "amount": 2,
+          "consumed": true
+        },
+        {
+          "item_id": "ore_coal",
+          "amount": 3,
+          "consumed": true
+        }
+      ],
+      "produces": 1,
+      "crafting_time": 5,
+      "crafting_station": "station_furnace",
+      "experience_gained": 10,
+      "required_skill_level": 5
+    },
+    {
+      "item_id": "ingot_gold",
+      "component_id": "recipe",
+      "ingredients": [
+        {
+          "item_id": "ore_gold",
+          "amount": 2,
+          "consumed": true
+        },
+        {
+          "item_id": "ore_coal",
+          "amount": 1,
+          "consumed": true
+        }
+      ],
+      "produces": 1,
+      "crafting_time": 5,
+      "crafting_station": "station_furnace",
+      "experience_gained": 10,
+      "required_skill_level": 1
+    }
+  ]
+}

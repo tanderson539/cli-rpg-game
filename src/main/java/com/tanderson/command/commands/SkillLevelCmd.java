@@ -3,6 +3,7 @@ package com.tanderson.command.commands;
 import com.tanderson.GameContext;
 import com.tanderson.command.RegisteredCommand;
 import com.tanderson.log.LogLevel;
+import com.tanderson.log.Logger;
 
 /**
  * Handles logic for performing the 'level' command.
@@ -12,7 +13,7 @@ import com.tanderson.log.LogLevel;
 public class SkillLevelCmd implements Command {
     @Override
     public String execute(String[] args, GameContext context) {
-        context.getLogger().info("Player ran level command.");
+        Logger.info("Player ran level command.");
         String out = "";
         out += context.getPlayer().getPlayerSkills().getMiningSkill().printSkillInfo() + "\n\n";
         out += context.getPlayer().getPlayerSkills().getWoodcuttingSkill().printSkillInfo() + "\n\n";
