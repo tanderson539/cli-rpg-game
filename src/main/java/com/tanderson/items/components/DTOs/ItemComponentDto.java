@@ -1,11 +1,8 @@
-package com.tanderson.items.components;
+package com.tanderson.items.components.DTOs;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.tanderson.items.components.DTOs.EquippableComponentDto;
-import com.tanderson.items.components.DTOs.RecipeComponentDto;
-import com.tanderson.items.components.DTOs.StackableComponentDto;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,

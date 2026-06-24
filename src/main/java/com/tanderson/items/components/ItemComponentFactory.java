@@ -2,10 +2,9 @@ package com.tanderson.items.components;
 
 import com.tanderson.items.ItemComponent;
 import com.tanderson.items.components.DTOs.EquippableComponentDto;
+import com.tanderson.items.components.DTOs.ItemComponentDto;
 import com.tanderson.items.components.DTOs.RecipeComponentDto;
 import com.tanderson.items.components.DTOs.StackableComponentDto;
-
-import java.util.Map;
 
 public class ItemComponentFactory {
 

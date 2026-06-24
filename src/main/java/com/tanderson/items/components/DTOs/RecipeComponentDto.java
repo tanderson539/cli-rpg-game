@@ -1,7 +1,6 @@
 package com.tanderson.items.components.DTOs;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.tanderson.items.components.ItemComponentDto;
 
 import java.util.List;
 

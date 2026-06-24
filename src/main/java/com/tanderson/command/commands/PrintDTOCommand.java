@@ -3,10 +3,7 @@ package com.tanderson.command.commands;
 import com.tanderson.GameContext;
 import com.tanderson.command.RegisteredSlashCommand;
 import com.tanderson.items.Item;
-import com.tanderson.items.ItemComponent;
-import com.tanderson.items.ItemDto;
 import com.tanderson.items.ItemFactory;
-import com.tanderson.items.components.ItemComponentDto;
 
 @RegisteredSlashCommand(aliases = {"printdto"})
 public class PrintDTOCommand implements Command {

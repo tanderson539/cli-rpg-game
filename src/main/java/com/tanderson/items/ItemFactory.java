@@ -2,7 +2,7 @@ package com.tanderson.items;
 
 import com.tanderson.items.components.DTOs.RecipeComponentDto;
 import com.tanderson.items.components.DTOs.StackableComponentDto;
-import com.tanderson.items.components.ItemComponentDto;
+import com.tanderson.items.components.DTOs.ItemComponentDto;
 import com.tanderson.items.components.RecipeDataLoader;
 import com.tanderson.log.Logger;
 

@@ -2,9 +2,8 @@ package com.tanderson.items.components;
 
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tanderson.items.ItemDto;
-import com.tanderson.items.ItemFileDto;
 import com.tanderson.items.components.DTOs.RecipeComponentDto;
+import com.tanderson.items.components.DTOs.RecipeFileDto;
 
 import java.io.File;
 import java.io.IOException;

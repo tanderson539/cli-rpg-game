@@ -46,7 +46,7 @@ public class Inventory {
     public void addItem(ItemRecord itemRecord) {
 
         for (InventorySlot slot : inventorySlots) {
-            if (!slot.isItemNull() && slot.getItem().getName().equals(itemRecord.getItem().getName()) && itemRecord.getItem().isStackable()) {
+            if (!slot.isItemNull() && slot.getItem().getItemId().equals(itemRecord.getItem().getItemId()) && itemRecord.getItem().isStackable()) {
                 slot.getItemRecord().addAmount(itemRecord.getAmount());
                 return;
             }
@@ -63,7 +63,7 @@ public class Inventory {
             inventorySlots.get(idxToAdd).setItemRecord(itemRecord);
             inventorySlots.get(idxToAdd).setIndex(idxToAdd);
         } else {
-            this.addNonStackableItem(itemRecord.getItem(), itemRecord.getAmount());
+            this.addNonStackableItem(itemRecord.getItem().getItemId(), itemRecord.getAmount());
         }
     }
 
@@ -74,7 +74,7 @@ public class Inventory {
      *                   to determine what to add.
      */
     public void addItem(int index, ItemRecord itemRecord) {
-        this.addItem(index, itemRecord.getItem(), itemRecord.getAmount());
+        this.addItem(index, itemRecord.getItem().getItemId(), itemRecord.getAmount());
     }
 
     /**
@@ -94,17 +94,17 @@ public class Inventory {
     /**
      * Attempts to put a new ItemRecord Object at the specified index with the following parameters.
      * @param index The Inventory Index to attempt to add the item at.
-     * @param item The Item object to attempt to place at the specified Index
+     * @param item_id The Item object to attempt to place at the specified Index
      * @param amount The Integer amount of the item to place at the specified index.
      * @see Item
      */
-    public void addItem(int index, Item item, int amount) {
-        if (!item.isStackable() && amount != 1) throw new IllegalArgumentException("Amount must be 1 for non-stackable items");
+    public void addItem(int index, String item_id, int amount) {
+        if (!ItemFactory.isStackable(item_id) && amount != 1) throw new IllegalArgumentException("Amount must be 1 for non-stackable items");
 
         if(index < 0 || index > maxSlots) throw new IndexOutOfBoundsException();
 
         if(inventorySlots.get(index).isItemNull()){
-            inventorySlots.get(index).setItemRecord(new ItemRecord(item, amount));
+            inventorySlots.get(index).setItemRecord(new ItemRecord(ItemFactory.createItem(item_id), amount));
             inventorySlots.get(index).setIndex(index);
         } else {
             TextAreaAppender.appendln("Item already present at that index.");
@@ -149,20 +149,21 @@ public class Inventory {
 
     /**
      * Adds an integer amount of an unstackable item to the player's inventory.
-     * @param item The item to add to the player's inventory.
+     * @param item_id The item to add to the player's inventory.
      * @param amount The amount of individual items above to add to the player's inventory.
      */
-    private void addNonStackableItem(Item item, int amount){
+    private void addNonStackableItem(String item_id, int amount){
+        String itemName = ItemFactory.getItemDto(item_id).getItem_name();
 
         for (int i = 0; i < amount; i++) {
             int idxToAdd = this.getNextIndexWithoutItem();
 
             if (idxToAdd == -1){
-                TextAreaAppender.appendln("Inventory full!");
+                TextAreaAppender.appendln("Inventory full! Cannot add more" + itemName);
                 break;
             }
 
-            inventorySlots.get(idxToAdd).setItemRecord(new ItemRecord(item, 1));
+            inventorySlots.get(idxToAdd).setItemRecord(new ItemRecord(ItemFactory.createItem(item_id), 1));
             inventorySlots.get(idxToAdd).setIndex(idxToAdd);
         }
     }
@@ -205,24 +206,26 @@ public class Inventory {
      * @param item_id Specifies which Item type to attempt to remove from the player inventory.
      * @param amount Specifies the amount of the above Item to attempt to remove from the player inventory.
      */
-    public void removeItem(Item item, int amount){
-        //if (ItemFactory.getItemDto("ore_copper").)
-        if(!item.isStackable() && amount != 1){
-            this.removeUnstackableItemFromInventory(item, amount);
+    public void removeItem(String item_id, int amount){
+        if(!ItemFactory.isStackable(item_id) && amount != 1){
+            this.removeUnstackableItemFromInventory(item_id, amount);
         } else {
-            this.removeStackableItemFromInventory(item, amount);
+            this.removeStackableItemFromInventory(item_id, amount);
         }
     }
 
     /**
      * Attempts to remove an integer amount of an unstackable item from the player's inventory.
-     * @param item The item to attempt to remove.
+     * @param item_id The item to attempt to remove.
      * @param amount The amount of that item to attempt to remove.
      */
-    private void removeUnstackableItemFromInventory(Item item, int amount){
+    private void removeUnstackableItemFromInventory(String item_id, int amount){
         int amtToRemove = amount;
-        if (this.getAmountOfItem(item) < amount) {
-            TextAreaAppender.appendln("You do not have enough " + item.getName() + " to do this.");
+
+        String itemName = ItemFactory.getItemDto(item_id).getItem_name();
+
+        if (this.getAmountOfItem(item_id) < amount) {
+            TextAreaAppender.appendln("You do not have enough " + itemName + " to do this.");
             return;
         }
 
@@ -231,15 +234,16 @@ public class Inventory {
 
             if (inventorySlot.isItemNull()) continue;
 
-            if(inventorySlot.getItem().equals(item)){
+            if(inventorySlot.getItem().getItemId().equals(item_id)) {
                 EnumTypes.ItemRemovalState state = inventorySlot.getItemRecord().removeAmount(1);
 
                 if (state == EnumTypes.ItemRemovalState.EQUALS_ZERO) {
                     amtToRemove--;
                 } else if (state == EnumTypes.ItemRemovalState.FAILURE) {
-                    TextAreaAppender.appendln("You do not have enough " + item.getName() + " to do this.");
+                    TextAreaAppender.appendln("You do not have enough " + itemName + " to do this.");
                 } else if (state == EnumTypes.ItemRemovalState.SUCCESS) {
                     TextAreaAppender.appendln("something weird happened cause apparently there was more than 1 of this unstackable item?");
+                    throw new ArithmeticException("Attempted to remove 1 from an Unstackable Item and...it didn't equal zero after.");
                 }
             }
         }
@@ -247,21 +251,23 @@ public class Inventory {
 
     /**
      * Attempts to remove an integer amount of a stackable item from the player's inventory.
-     * @param item The item to attempt to remove.
+     * @param item_id The item to attempt to remove.
      * @param amount The amount of that item to attempt to remove.
      */
-    private void removeStackableItemFromInventory(Item item, int amount){
+    private void removeStackableItemFromInventory(String item_id, int amount){
+        String itemName = ItemFactory.getItemDto(item_id).getItem_name();
+
         for (InventorySlot inventorySlot : inventorySlots) {
             Item currItem = inventorySlot.getItem();
             if (inventorySlot.isItemNull()) continue;
 
-            if (currItem.getItemId().equals(item.getItemId())) {
+            if (currItem.getItemId().equals(item_id)) {
                 EnumTypes.ItemRemovalState state = inventorySlot.getItemRecord().removeAmount(amount);
 
                 if (state == EnumTypes.ItemRemovalState.EQUALS_ZERO) {
                     inventorySlot.setItemRecord(new ItemRecord(null, 0));
                 } else if (state == EnumTypes.ItemRemovalState.FAILURE) {
-                    TextAreaAppender.appendln("You do not have enough " + item.getName() + " to do this.");
+                    TextAreaAppender.appendln("You do not have enough " + itemName + " to do this.");
                 }
                 break;
             }
@@ -271,17 +277,19 @@ public class Inventory {
     /**
      * Iterates through the player Inventory and, if the Item parameter exists in the player inventory,
      * returns the ItemRecord of that Item.
-     * @param item Specifies an Item type to return the Record for
+     * @param item_id Specifies an Item to return the Record for
      * @return Returns an ItemRecord from
      */
-    public ItemRecord getItemRecord(Item item){
+    public ItemRecord getItemRecord(String item_id){
         for(InventorySlot slot : inventorySlots){
             if(slot.isItemNull()) continue;
-            if(slot.getItem().getItemId().equals(item.getItemId())){
+
+            if(slot.getItem().getItemId().equals(item_id)){
                 return slot.getItemRecord();
             }
         }
-        TextAreaAppender.appendln("You do not have any " + item.getName() + ".");
+        TextAreaAppender.appendln("You do not have any " + item_id + ".");
+
         return new ItemRecord(null, 0);
     }
 
@@ -312,31 +320,31 @@ public class Inventory {
 
     /**
      * Searches a player's inventory for an item and returns an integer representing the amount of that item.
-     * @param item An Item object to search for
+     * @param item_id An Item object to search for
      * @return An integer representing the amount of that item in the player's inventory.
      */
-    public int getAmountOfItem(Item item){
-        if(item.isStackable()){
-            return this.getItemRecord(item).getAmount();
+    public int getAmountOfItem(String item_id){
+        if(ItemFactory.isStackable(item_id)){
+            return this.getItemRecord(item_id).getAmount();
         }else{
-            return this.getAmountOfUnstackableItem(item);
+            return this.getAmountOfUnstackableItem(item_id);
         }
     }
 
     /**
      * Searches a player's inventory for an item assumed to be unstackable and returns an integer representing the amount of that item.
-     * @param item An Item object to search for
+     * @param item_id An Item object to search for
      * @return An integer representing the amount of that item in the player's inventory.
      */
-    private int getAmountOfUnstackableItem(Item item){
-        if (item.isStackable()) throw new IllegalArgumentException("Stackable item given to when unstackable item was expected");
+    private int getAmountOfUnstackableItem(String item_id){
+        if (ItemFactory.isStackable(item_id)) throw new IllegalArgumentException("Stackable item given to when unstackable item was expected");
 
         int amount = 0;
 
         for(InventorySlot slot : inventorySlots){
             if(slot.isItemNull()) continue;
 
-            if(slot.getItem().equals(item)) amount++;
+            if(slot.getItem().getItemId().equals(item_id)) amount++;
         }
         return amount;
     }

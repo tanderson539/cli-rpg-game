@@ -72,7 +72,7 @@ public class Engine {
 
                     for (String alias : aliases) {
                         dispatcher.registerCommand(alias.toLowerCase(), instance);
-                        Logger.debug("Registered command: " + alias);
+                        Logger.trace("Registered command: " + alias);
                     }
                 }
             } catch (NoSuchMethodException e) {
@@ -94,7 +94,7 @@ public class Engine {
 
                     for (String alias : aliases) {
                         dispatcher.registerSlashCommand(alias.toLowerCase(), instance);
-                        Logger.debug("Registered command: " + alias);
+                        Logger.trace("Registered command: " + alias);
                     }
                 } else {
                     Logger.warn("Command " + slashCommandClass.getSimpleName() + " has no aliases. Skipping.");
