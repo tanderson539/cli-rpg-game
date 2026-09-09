@@ -3,15 +3,13 @@ package com.tanderson.command;
 import com.tanderson.GameContext;
 import com.tanderson.command.commands.*;
 
+import java.util.Arrays;
 import java.util.HashMap;
 
 /**
  * Handles logic to perform and carry out player-run commands
- * Keeps a HashMap of all available commands that can be run.
- * TODO: Make distinction between / commands and normal commands
- * I.e. turn dev into /dev, don't echo out the command, and perform the dev mode command.
- * Same for rand -> /rand, loot -> /loot
- * Essentially, all debug/dev commands turn into / commands.
+ * Keeps two HashMaps of all available commands that can be run.
+ * One for regular commands, and one for commands that require a leading /
  */
 public class CommandDispatcher {
     private final HashMap<String, Command> commands;
@@ -33,10 +31,13 @@ public class CommandDispatcher {
      * @return Returns a string output from the command. Commands can execute many functions, but must return a string.
      */
     public String dispatch(String cmd) {
-        String[] tokens = cmd.split(" ");
+        // Trim input and split by one or more whitespace characters
+        String[] tokens = cmd.trim().split("\\s+");
+        if (tokens.length == 0 || tokens[0].isEmpty()) {
+            return "Invalid command";
+        }
 
         Command command;
-
         if (tokens[0].charAt(0) == '/') {
             command = slashCommands.get(tokens[0].substring(1));
         } else {
@@ -44,9 +45,9 @@ public class CommandDispatcher {
         }
 
         if (command != null) {
-            return command.execute(tokens, this.context);
+            String[] args = Arrays.copyOfRange(tokens, 1, tokens.length);
+            return command.execute(args, this.context);
         } else {
-
             return "Invalid command";
         }
     }

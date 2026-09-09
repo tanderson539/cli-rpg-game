@@ -5,6 +5,8 @@ import com.tanderson.items.components.DTOs.EquippableComponentDto;
 import com.tanderson.items.components.DTOs.ItemComponentDto;
 import com.tanderson.items.components.DTOs.RecipeComponentDto;
 import com.tanderson.items.components.DTOs.StackableComponentDto;
+import com.tanderson.log.ConsoleLogger;
+import com.tanderson.systems.crafting.CraftingRecipe;
 import com.tanderson.util.EnumTypes;
 
 import java.util.HashMap;
@@ -69,14 +71,17 @@ public class Item {
         for (ItemComponentDto dto : dtos) {
             if (dto instanceof StackableComponentDto) {
                 components.put(StackableComponent.class, ItemComponentFactory.createFromDTO(dto));
+                ConsoleLogger.debug("Adding stackable component for item " + this.itemId + ": " + this.name);
             }
 
             if (dto instanceof EquippableComponentDto) {
                 components.put(EquippableComponent.class, ItemComponentFactory.createFromDTO(dto));
+                ConsoleLogger.debug("Adding equippable component for item " + this.itemId + ": " + this.name);
             }
 
             if (dto instanceof RecipeComponentDto) {
                 components.put(RecipeComponent.class, ItemComponentFactory.createFromDTO(dto));
+                ConsoleLogger.debug("Adding recipe component for item " + this.itemId + ": " + this.name);
             }
         }
 
@@ -111,16 +116,30 @@ public class Item {
         };
     }
 
+    public CraftingRecipe getRecipe() {
+        return this.getComponent(RecipeComponent.class)
+                .map(RecipeComponent::getRecipe)
+                .orElseThrow(() -> new IllegalStateException(
+                        "Item " + itemId + " does not have a recipe component"
+                ));
+    }
+
+    public int getMaxStackSize() {
+        return this.getComponent(StackableComponent.class)
+                .map(StackableComponent::getMaxStack)
+                .orElse(1);
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Item item = (Item) obj;
-        return name.equals(item.name);
+        return itemId.equals(item.itemId);
     }
 
     @Override
     public int hashCode() {
-        return this.itemId.hashCode();
+        return itemId.hashCode();
     }
 }

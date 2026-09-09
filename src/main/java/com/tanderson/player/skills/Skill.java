@@ -5,7 +5,7 @@ import com.tanderson.display.TextAreaAppender;
 /**
  * Base class to build any and all skills the game will use.
  */
-public class Skill {
+public abstract class Skill {
     private int maxLevel;
     private int currentLevel;
     private int xpToNextLevel;

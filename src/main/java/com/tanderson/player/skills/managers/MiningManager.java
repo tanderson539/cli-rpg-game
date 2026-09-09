@@ -1,7 +1,6 @@
 package com.tanderson.player.skills.managers;
 
-import com.tanderson.items.ItemRecord;
-import com.tanderson.player.Inventory;
+import com.tanderson.player.PlayerInventory;
 import com.tanderson.player.skills.MiningSkill;
 
 import java.util.HashMap;
@@ -13,7 +12,7 @@ import java.util.HashMap;
 public class MiningManager {
 
     private final MiningSkill miningSkill;
-    private final Inventory inventory;
+    private final PlayerInventory inventory;
 
     /**
      * oreXpMap uses an item (ore) as a key, with the Integer value being the amount of XP that ore is worth.
@@ -27,7 +26,7 @@ public class MiningManager {
      * @param miningSkill A reference to a player's miningSkill object.
      * @param inventory A reference to a player's inventory object.
      */
-    public MiningManager(MiningSkill miningSkill, Inventory inventory) {
+    public MiningManager(MiningSkill miningSkill, PlayerInventory inventory) {
         this.miningSkill = miningSkill;
         this.inventory = inventory;
         oreXpMap = this.setupOreXpMap();

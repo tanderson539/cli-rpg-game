@@ -14,13 +14,7 @@ public class ItemComponentFactory {
         }
 
         if (dto instanceof RecipeComponentDto recipeDto) {
-            return new RecipeComponent(
-                    recipeDto.getIngredients(),
-                    Integer.parseInt(recipeDto.getProduces()),
-                    recipeDto.getCraftTimeSeconds(),
-                    recipeDto.getExperienceGained(),
-                    recipeDto.getRequiredSkillLevel()
-            );
+            return new RecipeComponent(recipeDto);
         }
 
         if (dto instanceof EquippableComponentDto equippableDTO) {

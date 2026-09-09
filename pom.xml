@@ -47,7 +47,7 @@
     </plugins>
   </build>
 
-  <version>0.0.1-31</version>
+  <version>0.0.1-40</version>
   <name>CLI-Game</name>
   <url>https://tanderson.dev</url>
 

@@ -7,18 +7,18 @@ import com.tanderson.items.Item;
  * and allows modifiable items and amounts of that item required in crafting.
  */
 public class CraftingIngredient {
-    private Item item;
+    private String item_id;
     private int amountRequired;
     private boolean isConsumed;
 
     /**
      * Main Constructor
-     * @param item The item to associate with this CraftingIngredient
+     * @param item_id The item id to associate with this CraftingIngredient
      * @param amountRequired The amount of the above item required in a recipe to craft an item.
      * @param isConsumed A boolean representing if the item and amount is consumed when crafting.
      */
-    public CraftingIngredient(Item item, int amountRequired, boolean isConsumed) {
-        this.item = item;
+    public CraftingIngredient(String item_id, int amountRequired, boolean isConsumed) {
+        this.item_id = item_id;
         this.amountRequired = amountRequired;
         this.isConsumed = isConsumed;
     }
@@ -35,16 +35,16 @@ public class CraftingIngredient {
      * Returns the Item associated with this ingredient.
      * @return The Item associated with this ingredient.
      */
-    public Item getItem() {
-        return item;
+    public String getItemId() {
+        return item_id;
     }
 
     /**
      * Sets the Item associated with this ingredient.
-     * @param item The Item associated with this ingredient.
+     * @param item_id The Item associated with this ingredient.
      */
-    public void setItem(Item item) {
-        this.item = item;
+    public void setItem(String item_id) {
+        this.item_id = item_id;
     }
 
     /**

@@ -9,8 +9,11 @@ public class RecipeComponentDto extends ItemComponentDto {
     @JsonProperty("item_id")
     private String itemId;
 
+    @JsonProperty("recipe_id")
+    private String recipeId;
+
     @JsonProperty("produces")
-    private String produces;
+    private int produces;
 
     @JsonProperty("crafting_station")
     private String craftingStation;
@@ -33,11 +36,13 @@ public class RecipeComponentDto extends ItemComponentDto {
     public String getItemId() {
         return itemId;
     }
-    public String getProduces() {
+    public int getProduces() {
         return produces;
     }
     public int getExperienceGained() {
         return experienceGained;
     }
     public int getRequiredSkillLevel() { return requiredSkillLevel; }
+    public String getRecipeId() { return recipeId; }
+
 }

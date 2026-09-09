@@ -75,7 +75,7 @@ public class RDSItemTable extends RDSTable<ItemTableEntry, ItemRecord[]> impleme
         TextAreaAppender.appendln("Dropped Items:");
         for (ItemRecord item : dropArr) {
             if(item != null){
-                TextAreaAppender.appendln(item.getAmount() + "x " + item.getItem().getName());
+                TextAreaAppender.appendln(item.getQuantity() + "x " + item.getItem().getName());
             }
         }
 

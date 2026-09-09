@@ -4,7 +4,7 @@ import com.tanderson.items.components.DTOs.RecipeComponentDto;
 import com.tanderson.items.components.DTOs.StackableComponentDto;
 import com.tanderson.items.components.DTOs.ItemComponentDto;
 import com.tanderson.items.components.RecipeDataLoader;
-import com.tanderson.log.Logger;
+import com.tanderson.log.ConsoleLogger;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -18,15 +18,15 @@ public class ItemFactory {
             ItemDataLoader loader = new ItemDataLoader();
             List<ItemDto> itemDtos = loader.loadItems("src/main/resources/data/items.json");
 
-            Logger.info("Found " + itemDtos.size() + " items to register.");
+            ConsoleLogger.info("Found " + itemDtos.size() + " items to register.");
 
             for (ItemDto dto : itemDtos) {
-                Logger.trace("Registering item: " + dto.getItem_id() + " with " + dto.getComponents().size() + " components.");
+                ConsoleLogger.trace("Registering item: " + dto.getItem_id() + " with " + dto.getComponents().size() + " components.");
 
                 ItemFactory.addItem(dto.getItem_id(), dto);
             }
         } catch (IOException e) {
-            Logger.error(e.getMessage());
+            ConsoleLogger.error(e.getMessage());
         }
 
         registerItemRecipes();
@@ -75,15 +75,15 @@ public class ItemFactory {
             RecipeDataLoader loader = new RecipeDataLoader();
             List<RecipeComponentDto> recipes = loader.loadRecipes("src/main/resources/data/recipes.json");
 
-            Logger.info("Found " + recipes.size() + " recipes to register.");
+            ConsoleLogger.info("Found " + recipes.size() + " recipes to register.");
 
             for (RecipeComponentDto dto : recipes) {
-                Logger.trace("Registering recipe for item ID: " + dto.getItemId());
+                ConsoleLogger.trace("Registering recipe for item ID: " + dto.getItemId());
 
                 itemRegistry.get(dto.getItemId()).getComponents().add(dto);
             }
         } catch (IOException e) {
-            Logger.error(e.getMessage());
+            ConsoleLogger.error(e.getMessage());
         }
     }
 

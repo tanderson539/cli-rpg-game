@@ -10,7 +10,7 @@ public class Player {
     private final PlayerSkills playerSkills;
     private final MiningManager miningManager;
 
-    private final Inventory inventory;
+    private final PlayerInventory inventory;
 
     /**
      * Configures a Player object with a provided name and default skills.
@@ -21,7 +21,7 @@ public class Player {
     public Player(String playerName){
         this.playerName = playerName;
         this.playerSkills = new PlayerSkills();
-        this.inventory = new Inventory(20);
+        this.inventory = new PlayerInventory(20);
         this.miningManager = new MiningManager(this.playerSkills.getMiningSkill(), this.inventory);
     }
 
@@ -35,7 +35,7 @@ public class Player {
     public Player(String playerName, PlayerSkills playerSkills){
         this.playerName = playerName;
         this.playerSkills = playerSkills;
-        this.inventory = new Inventory(20);
+        this.inventory = new PlayerInventory(20);
         this.miningManager = new MiningManager(this.playerSkills.getMiningSkill(), this.inventory);
     }
 
@@ -66,7 +66,7 @@ public class Player {
      * Returns the Inventory object associated with this Player.
      * @return The Inventory object associated with this Player.
      */
-    public Inventory getInventory(){
+    public PlayerInventory getInventory(){
         return this.inventory;
     }
 

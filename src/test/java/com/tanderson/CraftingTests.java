@@ -1,100 +1,107 @@
-//package com.tanderson;
-//
-//import com.tanderson.items.ItemFactory;
-//import com.tanderson.items.ingots.Ingot_Gold;
-//import com.tanderson.items.ingots.Ingot_Iron;
-//import com.tanderson.items.ingots.Ingot_Silver;
-//import com.tanderson.items.ores.*;
-//import com.tanderson.items.tools.Tool_Hammer_Stone;
-//import com.tanderson.items.wood.TreeBranch;
-//import com.tanderson.systems.crafting.CraftingManager;
-//import com.tanderson.items.ingots.Ingot_Copper;
-//import com.tanderson.player.Player;
-//import org.junit.jupiter.api.BeforeAll;
-//import org.junit.jupiter.api.BeforeEach;
-//import org.junit.jupiter.api.DisplayName;
-//import org.junit.jupiter.api.Test;
-//
-//import javax.tools.Tool;
-//
-//import static org.junit.jupiter.api.Assertions.*;
-//
-//@DisplayName("Crafting Tests")
-//public class CraftingTests {
-//
-//    public Player p;
-//
-//    public CraftingManager cm;
-//
-//    @BeforeAll
-//    static void initAll() {
-//        ItemFactory.initFactory();
-//    }
-//
-//    @BeforeEach
-//    void setup() {
-//        this.p = new Player("Test Player");
-//        this.cm = new CraftingManager(p.getInventory());
-//    }
-//
-//    @Test
-//    @DisplayName("can craft a copper ingot")
-//    void craftCopperIngot() {
-//        p.getInventory().addItem(ItemFactory.createItem("ore_copper"), 2);
-//        p.getInventory().addItem(ItemFactory.createItem("ore_coal"), 1);
-//        p.getInventory().addItem(ItemFactory.createItem("tool_hammer_stone"), 1);
-//
-//        //assertTrue(cm.canCraft(ItemFactory.createItem("ingot_copper").getCraftingRecipe()));
-//
-//        assertEquals(2, p.getInventory().getAmountOfItem(new Ore_Copper()));
-//        assertEquals(1, p.getInventory().getAmountOfItem("ore_coal"));
-//        assertEquals(3, p.getInventory().getUsedInventorySize());
-//
-//        cm.craftItem(new Ingot_Copper());
-//
-//        assertEquals(2, p.getInventory().getAmountOfItem(new Ingot_Copper()));
-//        assertEquals(0, p.getInventory().getAmountOfItem(new Ore_Copper()));
-//        assertEquals(0, p.getInventory().getAmountOfItem(new Ore_Coal()));
-//        assertEquals(2, p.getInventory().getUsedInventorySize());
-//    }
-//
-//    @Test
-//    @DisplayName("can craft iron ingot")
-//    void craftIronIngot() {
-//        p.getInventory().addItem(new Ore_Iron(), 2);
-//        p.getInventory().addItem(new Ore_Coal(), 1);
-//
-//        assertTrue(cm.canCraft(new Ingot_Iron().getCraftingRecipe()));
-//
-//        assertEquals(2, p.getInventory().getAmountOfItem(new Ore_Iron()));
-//        assertEquals(1, p.getInventory().getAmountOfItem(new Ore_Coal()));
-//        assertEquals(2, p.getInventory().getUsedInventorySize());
-//
-//        cm.craftItem(new Ingot_Iron());
-//
-//        assertEquals(2, p.getInventory().getAmountOfItem(new Ingot_Iron()));
-//        assertEquals(0, p.getInventory().getAmountOfItem(new Ore_Iron()));
-//        assertEquals(0, p.getInventory().getAmountOfItem(new Ore_Coal()));
-//        assertEquals(1, p.getInventory().getUsedInventorySize());
-//    }
+package com.tanderson;
+
+import com.tanderson.items.ItemFactory;
+import com.tanderson.items.components.RecipeComponent;
+import com.tanderson.player.Player;
+import com.tanderson.systems.crafting.BasicRecipe;
+import com.tanderson.systems.crafting.CraftingManager;
+import com.tanderson.systems.crafting.CraftingResult;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@DisplayName("Crafting Tests")
+public class CraftingTests {
+
+    public Player p;
+
+    public CraftingManager cm;
+
+    @BeforeAll
+    static void initAll() {
+        ItemFactory.initFactory();
+    }
+
+    @BeforeEach
+    void setup() {
+        this.p = new Player("Test Player");
+        this.cm = new CraftingManager();
+    }
+
+    @Test
+    @DisplayName("can confirm if a player can craft a Copper Ingot")
+    void canCraftACopperIngot() {
+        p.getInventory().addItem("ore_copper", 2);
+        p.getInventory().addItem("ore_coal", 1);
+        p.getInventory().addItem("tool_hammer_stone", 1);
+
+        CraftingResult res = cm.canCraft((BasicRecipe) ItemFactory.createItem("ingot_copper").getRecipe(), p.getInventory());
+
+        assertEquals(CraftingResult.SUCCESS, res);
+    }
+
+    @Test
+    @DisplayName("can craft a copper ingot")
+    void craftCopperIngot() {
+        p.getInventory().addItem("ore_copper", 2);
+        p.getInventory().addItem("ore_coal", 1);
+        p.getInventory().addItem("tool_hammer_stone", 1);
+
+        assertEquals(CraftingResult.SUCCESS, cm.canCraft(ItemFactory.createItem("ingot_copper").getComponent(RecipeComponent.class).get().getRecipe(), p.getInventory()));
+
+        assertEquals(2, p.getInventory().getQuantityOfItem("ore_copper"));
+        assertEquals(1, p.getInventory().getQuantityOfItem("ore_coal"));
+        assertEquals(3, p.getInventory().getUsedSlots());
+
+        cm.craftItem((BasicRecipe) ItemFactory.createItem("ingot_copper").getRecipe(), p.getInventory());
+
+        assertEquals(1, p.getInventory().getQuantityOfItem("ingot_copper"));
+        assertEquals(0, p.getInventory().getQuantityOfItem("ore_copper"));
+        assertEquals(0, p.getInventory().getQuantityOfItem("ore_coal"));
+        assertEquals(1, p.getInventory().getQuantityOfItem("tool_hammer_stone"));
+        assertEquals(2, p.getInventory().getUsedSlots());
+    }
+
+    @Test
+    @DisplayName("can craft iron ingot")
+    void craftIronIngot() {
+        p.getInventory().addItem("ore_iron", 2);
+        p.getInventory().addItem("ore_coal", 1);
+
+        assertEquals(CraftingResult.SUCCESS, cm.canCraft(ItemFactory.createItem("ingot_iron").getComponent(RecipeComponent.class).get().getRecipe(), p.getInventory()));
+
+        assertEquals(2, p.getInventory().getQuantityOfItem("ore_iron"));
+        assertEquals(1, p.getInventory().getQuantityOfItem("ore_coal"));
+        assertEquals(2, p.getInventory().getUsedSlots());
+
+        cm.craftItem((BasicRecipe) ItemFactory.createItem("ingot_iron").getRecipe(), p.getInventory());
+
+        assertEquals(1, p.getInventory().getQuantityOfItem("ingot_iron"));
+        assertEquals(0, p.getInventory().getQuantityOfItem("ore_iron"));
+        assertEquals(0, p.getInventory().getQuantityOfItem("ore_coal"));
+        assertEquals(1, p.getInventory().getUsedSlots());
+    }
 //
 //    @Test
 //    @DisplayName("can craft silver ingot")
 //    void craftSilverIngot() {
-//        p.getInventory().addItem(new Ore_Silver(), 2);
-//        p.getInventory().addItem(new Ore_Coal(), 1);
+//        p.getInventory().addItem("ore_silver", 2);
+//        p.getInventory().addItem("ore_coal", 1);
 //
-//        assertTrue(cm.canCraft(new Ingot_Silver().getCraftingRecipe()));
+//        assertTrue(cm.canCraft(ItemFactory.createItem("ingot_silver").getComponent(RecipeComponent.class).get().getRecipe()));
 //
-//        assertEquals(2, p.getInventory().getAmountOfItem(new Ore_Silver()));
-//        assertEquals(1, p.getInventory().getAmountOfItem(new Ore_Coal()));
+//        assertEquals(2, p.getInventory().getAmountOfItem("ore_silver"));
+//        assertEquals(1, p.getInventory().getAmountOfItem("ore_coal"));
 //        assertEquals(2, p.getInventory().getUsedInventorySize());
 //
-//        cm.craftItem(new Ingot_Silver());
+//        cm.craftItem(ItemFactory.createItem("ingot_silver"));
 //
-//        assertEquals(2, p.getInventory().getAmountOfItem(new Ingot_Silver()));
-//        assertEquals(0, p.getInventory().getAmountOfItem(new Ore_Silver()));
-//        assertEquals(0, p.getInventory().getAmountOfItem(new Ore_Coal()));
+//        assertEquals(1, p.getInventory().getAmountOfItem("ingot_silver"));
+//        assertEquals(0, p.getInventory().getAmountOfItem("ore_silver"));
+//        assertEquals(0, p.getInventory().getAmountOfItem("ore_coal"));
 //        assertEquals(1, p.getInventory().getUsedInventorySize());
 //    }
 //
@@ -137,4 +144,4 @@
 //        assertEquals(0, p.getInventory().getAmountOfItem(new TreeBranch()));
 //        assertEquals(1, p.getInventory().getUsedInventorySize());
 //    }
-//}
+}

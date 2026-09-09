@@ -85,6 +85,18 @@
       ]
     },
     {
+      "item_id": "ingot_silver",
+      "item_type": "PROCESSED_MATERIAL",
+      "item_name": "Silver Ingot",
+      "item_description": "A bar of refined silver, used for crafting various items.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
       "item_id": "log_oak",
       "item_type": "RAW_MATERIAL",
       "item_name": "Oak Log",
@@ -193,10 +205,58 @@
       ]
     },
     {
+      "item_id": "scrap_copper",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Copper Scrap",
+      "item_description": "Raw copper scraps.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "ore_tin",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Tin Ore",
+      "item_description": "Raw tin ore.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "scrap_tin",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Tin Scrap",
+      "item_description": "Raw tin scraps.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
       "item_id": "ore_iron",
       "item_type": "RAW_MATERIAL",
       "item_name": "Iron Ore",
       "item_description": "Raw iron ore.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "scrap_iron",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Iron Scrap",
+      "item_description": "Raw iron scraps.",
       "components": [
         {
           "component_id": "stackable",
@@ -221,6 +281,42 @@
       "item_type": "RAW_MATERIAL",
       "item_name": "Gold Ore",
       "item_description": "Raw gold ore.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "scrap_gold",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Gold Scrap",
+      "item_description": "Raw gold scraps.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "ore_silver",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Silver Ore",
+      "item_description": "Raw silver ore.",
+      "components": [
+        {
+          "component_id": "stackable",
+          "max_stack": 128
+        }
+      ]
+    },
+    {
+      "item_id": "scrap_silver",
+      "item_type": "RAW_MATERIAL",
+      "item_name": "Silver Scrap",
+      "item_description": "Raw silver scraps.",
       "components": [
         {
           "component_id": "stackable",

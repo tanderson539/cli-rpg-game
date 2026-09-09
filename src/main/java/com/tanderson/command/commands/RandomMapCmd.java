@@ -11,18 +11,25 @@ public class RandomMapCmd implements Command {
     @Override
     public String execute(String[] args, GameContext context) {
         int width, height;
-        if (args.length == 1) {
-            width = 16;
-            height = 16;
-        } else if (args.length == 2) {
-            int x = Integer.parseInt(args[1]);
-            width = x;
-            height = x;
-        } else {
-            width = Integer.parseInt(args[1]);
-            height = Integer.parseInt(args[2]);
-        }
 
+        switch(args.length) {
+            case 0 -> {
+                width = 16;
+                height = 16;
+            }
+            case 1 -> {
+                int x = Integer.parseInt(args[0]);
+                width = x;
+                height = x;
+            }
+            case 2 -> {
+                width = Integer.parseInt(args[0]);
+                height = Integer.parseInt(args[1]);
+            }
+            default -> {
+                return "Too many arguments.";
+            }
+        }
 
         String out;
 

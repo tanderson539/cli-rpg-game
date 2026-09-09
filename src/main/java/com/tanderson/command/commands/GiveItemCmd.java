@@ -2,9 +2,7 @@ package com.tanderson.command.commands;
 
 import com.tanderson.GameContext;
 import com.tanderson.command.RegisteredSlashCommand;
-import com.tanderson.items.ItemFactory;
-import com.tanderson.log.LogLevel;
-import com.tanderson.log.Logger;
+import com.tanderson.log.ConsoleLogger;
 import org.apache.commons.lang3.StringUtils;
 
 @RegisteredSlashCommand(aliases = {"give"})
@@ -12,26 +10,28 @@ public class GiveItemCmd implements Command {
 
     @Override
     public String execute(String[] args, GameContext context) {
-        if(args.length != 3) return "Invalid arguments. Too few or too many.";
-        if(!StringUtils.isNumeric(args[2])) return "Invalid arguments. Amount must be an integer.";
+        if(args.length != 2) return "Invalid arguments. Too few or too many.";
+        if(!StringUtils.isNumeric(args[1])) return "Invalid arguments. Amount must be an integer.";
 
-        String item_id = args[1];
+        String item_id = args[0];
 
         int amount = 0;
 
         try {
-            amount = Integer.parseInt(args[2]);
+            amount = Integer.parseInt(args[1]);
         } catch (NumberFormatException e) {
             return "Invalid arguments. Amount must be an integer.";
         }
 
+        String out = "";
+
         try{
-            context.getPlayer().getInventory().addItem(ItemFactory.createItem(item_id), amount);
+            out += context.getPlayer().getInventory().addItem(item_id, amount);
         } catch (IllegalArgumentException e) {
-            Logger.error(e.getMessage());
+            ConsoleLogger.error(e.getMessage());
             return "An Item with that ID does not exist.";
         }
 
-        return "";
+        return "Returned: " + out;
     }
 }
