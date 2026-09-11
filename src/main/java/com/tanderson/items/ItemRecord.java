@@ -1,5 +1,6 @@
 package com.tanderson.items;
 
+import com.tanderson.data.factories.ItemFactory;
 import com.tanderson.items.components.StackableComponent;
 import com.tanderson.util.EnumTypes;
 

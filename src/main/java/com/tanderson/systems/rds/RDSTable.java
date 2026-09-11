@@ -1,109 +1,71 @@
 package com.tanderson.systems.rds;
 
-import com.tanderson.systems.rds.interfaces.entries.ItemTableEntry;
-import com.tanderson.systems.rds.interfaces.entries.TableEntry;
+import com.tanderson.data.dto.tables.TableDto;
+import com.tanderson.data.dto.tables.TableEntryDto;
 
 import java.util.ArrayList;
+import java.util.List;
 
-/**
- * Random Distribution System Table.
- * An abstract type that holds and controls drop table objects. Contains methods and attributes used to randomly pick
- * an object from a list of items with varying attributes and probabilities.
- */
-abstract class RDSTable<T extends TableEntry, U> {
+public class RDSTable {
+    private ArrayList<RDSEntry> table;
 
-    private final ArrayList<RDSObject<T>> table;
-
-    /**
-     * Standard practice is for a table to attempt to have a total probability of 100.
-     * This way, it is fairly easy to determine and calculate how likely any given entry
-     * in the table is to be selected.
-     * For example, an RDSObject with 1 probability would be chosen 1/100 rolls. 0.5, 1/200, and so on.
-     */
     private double totalProbability;
 
+    private final String tableId;
+
     private final int totalDrops;
+
     private final RDSRandom rand;
 
-    /**
-     * Creates an RDSItemTable Object with an empty ArrayList and a chosen amount of different objects to drop.
-     * I.E. totalDrops of 2 mean that 2 entries from the table will be selected. This could be the same entry,
-     * assuming the object chosen has isUnique set to false.
-     * @param totalDrops An Integer amount of individual drops to be chosen from the given table.
-     */
-    public RDSTable(int totalDrops) {
-        this.totalDrops = totalDrops;
-        table = new ArrayList<>();
-        this.totalProbability = 0.0;
+    public RDSTable(TableDto table) {
+        this.totalDrops = table.getUnique_drops();
+        this.tableId = table.getTable_id();
         this.rand = new RDSRandom();
+        this.setTableEntries(table.getTable_entries());
     }
 
-    /**
-     * Creates an RDSItemTable Object with a given ArrayList of drops and a chosen amount of different objects to drop.
-     * I.E. totalDrops of 2 mean that 2 entries from the table will be selected. This could be the same entry,
-     * assuming the object chosen has isUnique set to false.
-     * @param table An ArrayList of RDSObjects with associatedObjects of parent type TableEntry
-     * @param totalDrops An Integer amount of individual drops to be chosen from the given table.
-     */
-    public RDSTable(ArrayList<RDSObject<T>> table, int totalDrops) {
-        this.table = table;
-        this.totalDrops = totalDrops;
-        this.rand = new RDSRandom();
-
-        for (RDSObject<T> obj : table) {
-            this.totalProbability += obj.getProbability();
+    private void setTableEntries (List<TableEntryDto> table_entries) {
+        ArrayList<RDSEntry> entries = new ArrayList<>();
+        double totalProbability = 0;
+        for (TableEntryDto entry : table_entries) {
+            entries.add(new RDSEntry(entry));
+            totalProbability += entry.getProbability();
         }
+
+        this.table = entries;
+        this.totalProbability = totalProbability;
     }
 
-    public RDSTable(int totalDrops, int seed) {
-        this.totalDrops = totalDrops;
-        this.rand = new RDSRandom(seed);
-        this.table = new ArrayList<>();
+    public boolean add(RDSEntry entry) {
+        this.totalProbability += entry.getProbability();
+        return table.add(entry);
     }
 
-    /**
-     * Adds an RDSObject to the table ArrayList and returns a boolean stating if it was successful or not.
-     * @param object An RDSObject with an associatedObject that extends or implements type TableEntry.
-     * @return A boolean stating if the add operation was successful.
-     */
-    public boolean add(RDSObject<T> object) {
-        this.totalProbability += object.getProbability();
-        return table.add(object);
-    }
+    protected ArrayList<RDSEntry> getRollableEntries() {
+        ArrayList<RDSEntry> rollableEntries = new ArrayList<>();
 
-    public void remove(int index){
-        RDSObject<T> obj = table.get(index);
-        this.table.remove(index);
-        this.totalProbability -= obj.getProbability();
-    }
-
-    abstract U runTable();
-
-    protected ArrayList<RDSObject<T>> getObjectsMarkedAlways() {
-        ArrayList<RDSObject<T>> markedAlways = new ArrayList<>();
-
-        for (RDSObject<T> obj : this.getTable()) {
-            if(obj.dropsAlways() && obj.isEnabled()){
-                markedAlways.add(obj);
+        for (RDSEntry entry : this.getTable()) {
+            if(!entry.dropsAlways() && entry.isEnabled()){
+                rollableEntries.add(entry);
             }
         }
 
-        return markedAlways;
+        return rollableEntries;
     }
 
-    protected ArrayList<RDSObject<T>> filterOutAlwaysAndDisabled(){
-        ArrayList<RDSObject<T>> notMarkedAlwaysAndEnabled = new ArrayList<>();
+    protected ArrayList<RDSEntry> getEntriesMarkedAlways() {
+        ArrayList<RDSEntry> rollableEntries = new ArrayList<>();
 
-        for (RDSObject<T> obj : this.getTable()) {
-            if(!obj.dropsAlways() && obj.isEnabled()){
-                notMarkedAlwaysAndEnabled.add(obj);
+        for (RDSEntry entry : this.getTable()) {
+            if(entry.dropsAlways() && entry.isEnabled()){
+                rollableEntries.add(entry);
             }
         }
 
-        return notMarkedAlwaysAndEnabled;
+        return rollableEntries;
     }
 
-    public ArrayList<RDSObject<T>> getTable() {
+    public ArrayList<RDSEntry> getTable() {
         return table;
     }
 
@@ -115,11 +77,15 @@ abstract class RDSTable<T extends TableEntry, U> {
         this.totalProbability = totalProbability;
     }
 
+    public String getTableId() {
+        return tableId;
+    }
+
     public int getTotalDrops() {
         return totalDrops;
     }
 
-    protected RDSRandom getRand() {
+    public RDSRandom getRand() {
         return rand;
     }
 }

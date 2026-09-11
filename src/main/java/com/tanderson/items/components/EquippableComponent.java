@@ -1,6 +1,5 @@
 package com.tanderson.items.components;
 
-import com.tanderson.items.ItemComponent;
 import com.tanderson.util.EnumTypes;
 
 public class EquippableComponent implements ItemComponent {

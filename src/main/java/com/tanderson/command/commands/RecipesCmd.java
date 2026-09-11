@@ -3,7 +3,7 @@ package com.tanderson.command.commands;
 import com.tanderson.GameContext;
 import com.tanderson.command.RegisteredCommand;
 import com.tanderson.log.ConsoleLogger;
-import com.tanderson.systems.crafting.RecipeRegistry;
+import com.tanderson.data.factories.RecipeRegistry;
 
 @RegisteredCommand(aliases = {"rs", "recipes"})
 public class RecipesCmd implements Command {

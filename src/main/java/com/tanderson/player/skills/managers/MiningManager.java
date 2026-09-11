@@ -1,8 +1,15 @@
 package com.tanderson.player.skills.managers;
 
+import com.tanderson.GameContext;
+import com.tanderson.data.factories.DropTableRegistry;
+import com.tanderson.display.TextAreaAppender;
+import com.tanderson.items.ItemRecord;
+import com.tanderson.log.ConsoleLogger;
 import com.tanderson.player.PlayerInventory;
 import com.tanderson.player.skills.MiningSkill;
+import com.tanderson.systems.rds.RDSManager;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
@@ -13,6 +20,7 @@ public class MiningManager {
 
     private final MiningSkill miningSkill;
     private final PlayerInventory inventory;
+    private final RDSManager rds;
 
     /**
      * oreXpMap uses an item (ore) as a key, with the Integer value being the amount of XP that ore is worth.
@@ -26,9 +34,10 @@ public class MiningManager {
      * @param miningSkill A reference to a player's miningSkill object.
      * @param inventory A reference to a player's inventory object.
      */
-    public MiningManager(MiningSkill miningSkill, PlayerInventory inventory) {
+    public MiningManager(MiningSkill miningSkill, PlayerInventory inventory, RDSManager rds) {
         this.miningSkill = miningSkill;
         this.inventory = inventory;
+        this.rds = rds;
         oreXpMap = this.setupOreXpMap();
     }
 
@@ -38,20 +47,33 @@ public class MiningManager {
      * using the oreXpMap.
      */
     public void mine(){
-//        OreItemTable table = new OreItemTable();
-//
-//        ItemRecord[] ores = table.runTable();
-//
-//        for (ItemRecord ore : ores) {
-//            if (ore != null) {
-//                if (oreXpMap.containsKey(ore.getItem())) {
-//                    miningSkill.grantXp(oreXpMap.get(ore.getItem()));
-//                }
-//
-//                inventory.addItem(ore.getItem(), ore.getAmount());
-//            }
-//        }
-        System.out.println("Can't mine rn.");
+
+        ArrayList<ItemRecord> ores = rds.runTable("ore_table");
+
+        for (ItemRecord ore : ores) {
+            if (ore != null) {
+                if (oreXpMap.containsKey(ore.getItem().getItemId())) {
+                    miningSkill.grantXp(oreXpMap.get(ore.getItem().getItemId()));
+                }
+
+                inventory.addItem(ore);
+            }
+        }
+
+        if(ores.isEmpty()){
+            ConsoleLogger.info("Ran loot table and received nothing.");
+            TextAreaAppender.appendln("Nothing dropped!");
+        }else {
+            StringBuilder out = new StringBuilder("Ran loot table and received: \n");
+
+            for (ItemRecord item : ores) {
+                out.append(item.getQuantity()).append("x ").append(item.getItemName()).append("\n");
+            }
+
+            ConsoleLogger.info(out.toString());
+
+            TextAreaAppender.appendln(out.toString());
+        }
     }
 
     /**

@@ -2,6 +2,7 @@ package com.tanderson;
 
 import com.tanderson.player.Player;
 import com.tanderson.systems.crafting.CraftingManager;
+import com.tanderson.systems.rds.RDSManager;
 import com.tanderson.systems.rds.RDSRandom;
 
 /**
@@ -16,19 +17,13 @@ public class GameContext {
 
     private Player player;
     private CraftingManager craftingManager;
-    private RDSRandom random;
+    private RDSManager rdsManager;
     private boolean isDevMode;
 
-    /**
-     *
-     * @param player The player object.
-     * @param random An RDSRandon object, allowing for random values to be created anywhere.
-     * @param isDevMode A boolean representing if the game is in dev mode or not.
-     */
-    public GameContext(Player player, RDSRandom random, CraftingManager cm, boolean isDevMode) {
+    public GameContext(Player player, CraftingManager cm, RDSManager rds, boolean isDevMode) {
         this.player = player;
         this.craftingManager = cm;
-        this.random = random;
+        this.rdsManager = rds;
         this.isDevMode = isDevMode;
     }
 
@@ -53,7 +48,7 @@ public class GameContext {
      * @return the RDSRandom object.
      */
     public RDSRandom getRandom() {
-        return random;
+        return this.rdsManager.getRDSRandom();
     }
 
     /**
@@ -70,5 +65,13 @@ public class GameContext {
      */
     public void setDevMode(boolean devMode) {
         isDevMode = devMode;
+    }
+
+    public RDSManager getRdsManager() {
+        return rdsManager;
+    }
+
+    public void setRdsManager(RDSManager rdsManager) {
+        this.rdsManager = rdsManager;
     }
 }

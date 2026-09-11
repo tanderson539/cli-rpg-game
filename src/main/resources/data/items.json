@@ -269,12 +269,7 @@
       "item_type": "RAW_MATERIAL",
       "item_name": "Coal Ore",
       "item_description": "Raw coal ore.",
-      "components": [
-        {
-          "component_id": "stackable",
-          "max_stack": 128
-        }
-      ]
+      "components": []
     },
     {
       "item_id": "ore_gold",

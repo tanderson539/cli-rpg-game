@@ -3,8 +3,7 @@ package com.tanderson.command.commands;
 import com.tanderson.GameContext;
 import com.tanderson.command.RegisteredSlashCommand;
 import com.tanderson.items.Item;
-import com.tanderson.items.ItemComponent;
-import com.tanderson.items.ItemFactory;
+import com.tanderson.data.factories.ItemFactory;
 
 @RegisteredSlashCommand(aliases = {"stackable"})
 public class IsStackableCommand implements Command {

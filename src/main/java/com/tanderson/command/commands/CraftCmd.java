@@ -6,7 +6,7 @@ import com.tanderson.log.ConsoleLogger;
 import com.tanderson.systems.crafting.BasicRecipe;
 import com.tanderson.systems.crafting.CraftingResult;
 import com.tanderson.systems.crafting.CraftingState;
-import com.tanderson.systems.crafting.RecipeRegistry;
+import com.tanderson.data.factories.RecipeRegistry;
 import org.apache.commons.lang3.StringUtils;
 
 @RegisteredCommand(aliases = {"craft", "c"})

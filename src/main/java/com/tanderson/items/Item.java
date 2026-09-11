@@ -1,10 +1,12 @@
 package com.tanderson.items;
 
+import com.tanderson.data.dto.items.ItemDto;
+import com.tanderson.data.factories.ItemComponentFactory;
 import com.tanderson.items.components.*;
-import com.tanderson.items.components.DTOs.EquippableComponentDto;
-import com.tanderson.items.components.DTOs.ItemComponentDto;
-import com.tanderson.items.components.DTOs.RecipeComponentDto;
-import com.tanderson.items.components.DTOs.StackableComponentDto;
+import com.tanderson.data.dto.components.EquippableComponentDto;
+import com.tanderson.data.dto.components.ItemComponentDto;
+import com.tanderson.data.dto.recipes.RecipeDto;
+import com.tanderson.data.dto.components.StackableComponentDto;
 import com.tanderson.log.ConsoleLogger;
 import com.tanderson.systems.crafting.CraftingRecipe;
 import com.tanderson.util.EnumTypes;
@@ -79,7 +81,7 @@ public class Item {
                 ConsoleLogger.debug("Adding equippable component for item " + this.itemId + ": " + this.name);
             }
 
-            if (dto instanceof RecipeComponentDto) {
+            if (dto instanceof RecipeDto) {
                 components.put(RecipeComponent.class, ItemComponentFactory.createFromDTO(dto));
                 ConsoleLogger.debug("Adding recipe component for item " + this.itemId + ": " + this.name);
             }

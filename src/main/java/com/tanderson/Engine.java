@@ -4,15 +4,17 @@ import com.tanderson.command.CommandDispatcher;
 import com.tanderson.command.RegisteredCommand;
 import com.tanderson.command.RegisteredSlashCommand;
 import com.tanderson.command.commands.Command;
-import com.tanderson.items.ItemFactory;
+import com.tanderson.data.factories.DropTableRegistry;
+import com.tanderson.data.factories.ItemFactory;
 import com.tanderson.display.Screen;
 import com.tanderson.log.ConsoleLogger;
 import com.tanderson.player.Player;
 import com.tanderson.systems.crafting.CraftingManager;
-import com.tanderson.systems.crafting.RecipeRegistry;
+import com.tanderson.data.factories.RecipeRegistry;
+import com.tanderson.systems.rds.RDSManager;
 import com.tanderson.systems.rds.RDSRandom;
-import com.tanderson.util.settings.SettingsDataLoader;
-import com.tanderson.util.settings.SettingsFileDto;
+import com.tanderson.data.loaders.SettingsDataLoader;
+import com.tanderson.data.dto.settings.SettingsFileDto;
 import org.reflections.Reflections;
 
 import java.io.IOException;
@@ -29,6 +31,7 @@ public class Engine {
     private CommandDispatcher dispatcher;
     private Player player;
     private CraftingManager craftingManager;
+    private RDSManager rdsManager;
     private RDSRandom rand;
     private Screen screen;
     private SettingsFileDto settings;
@@ -49,12 +52,13 @@ public class Engine {
 
         ItemFactory.initFactory();
         RecipeRegistry.initRegistry();
-        this.player = new Player("Player 1");
+        DropTableRegistry.initRegistry();
         this.craftingManager = new CraftingManager();
         this.rand = new RDSRandom();
-        this.context = new GameContext(this.player, this.rand, this.craftingManager, this.settings.isDebug_mode());
+        this.rdsManager = new RDSManager(rand);
+        this.player = new Player("Player 1", this.rdsManager);
+        this.context = new GameContext(this.player, this.craftingManager, this.rdsManager, this.settings.isDebug_mode());
         this.dispatcher = new CommandDispatcher(this.context);
-
         this.screen = new Screen(this.dispatcher);
 
         this.commandsInit();
@@ -74,14 +78,19 @@ public class Engine {
         for (Class<?> commandClass : commandClasses) {
             ConsoleLogger.trace("Found command class: " + commandClass.getName());
             try {
+                ConsoleLogger.trace("Creating new instance of command class: " + commandClass.getName());
                 Command instance = (Command) commandClass.getDeclaredConstructor().newInstance();
 
+                ConsoleLogger.trace("Creating RegisteredCommand annotation instance for" + commandClass.getName());
                 RegisteredCommand annotation = commandClass.getAnnotation(RegisteredCommand.class);
 
+                ConsoleLogger.trace("Checking if annotation is null for " + commandClass.getName());
                 if (annotation != null) {
+                    ConsoleLogger.trace("Annotation was not null, getting aliases " + commandClass.getName());
                     String[] aliases = annotation.aliases();
 
                     for (String alias : aliases) {
+                        ConsoleLogger.trace("Attempting to add alias " + alias + " to command class " + commandClass.getName());
                         dispatcher.registerCommand(alias.toLowerCase(), instance);
                         ConsoleLogger.trace("Registered command: " + alias);
                     }
@@ -104,6 +113,7 @@ public class Engine {
                     String[] aliases = annotation.aliases();
 
                     for (String alias : aliases) {
+
                         dispatcher.registerSlashCommand(alias.toLowerCase(), instance);
                         ConsoleLogger.trace("Registered command: " + alias);
                     }

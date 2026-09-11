@@ -1,0 +1,134 @@
+{
+  "drop_tables": [
+    {
+      "table_id": "ore_table",
+      "unique_drops": 1,
+      "entries": [
+        {
+          "drop": {
+            "drop_type": "ITEM",
+            "item_id": "ore_copper",
+            "max_drop": 2,
+            "min_drop": 1
+          },
+          "probability": 20.0,
+          "is_unique": false,
+          "is_enabled": true,
+          "always_drops": false
+        },
+        {
+          "drop": {
+            "drop_type": "ITEM",
+            "item_id": "ore_tin",
+            "max_drop": 2,
+            "min_drop": 1
+          },
+          "probability": 20.0,
+          "is_unique": false,
+          "is_enabled": true,
+          "always_drops": false
+        },
+        {
+          "drop": {
+            "drop_type": "ITEM",
+            "item_id": "ore_iron",
+            "max_drop": 2,
+            "min_drop": 1
+          },
+          "probability": 20.0,
+          "is_unique": false,
+          "is_enabled": true,
+          "always_drops": false
+        },
+        {
+          "drop": {
+            "drop_type": "ITEM",
+            "item_id": "ore_coal",
+            "max_drop": 2,
+            "min_drop": 1
+          },
+          "probability": 20.0,
+          "is_unique": false,
+          "is_enabled": true,
+          "always_drops": false
+        },
+        {
+          "drop": {
+            "drop_type": "ITEM",
+            "item_id": "ore_silver",
+            "max_drop": 2,
+            "min_drop": 1
+          },
+          "probability": 10.0,
+          "is_unique": false,
+          "is_enabled": true,
+          "always_drops": false
+        },
+        {
+          "drop": {
+            "drop_type": "ITEM",
+            "item_id": "ore_gold",
+            "max_drop": 2,
+            "min_drop": 1
+          },
+          "probability": 7.5,
+          "is_unique": false,
+          "is_enabled": true,
+          "always_drops": false
+        },
+        {
+          "drop": {
+            "drop_type": "TABLE",
+            "table_id": "gold_table"
+          },
+          "probability": 2.5,
+          "is_unique": true,
+          "is_enabled": true,
+          "always_drops": false
+        }
+      ]
+    },
+    {
+      "table_id": "gold_table",
+      "unique_drops": 1,
+      "entries": [
+        {
+          "drop": {
+            "drop_type": "ITEM",
+            "item_id": "coin_gold",
+            "max_drop": 25,
+            "min_drop": 1
+          },
+          "probability": 20.0,
+          "is_unique": false,
+          "is_enabled": true,
+          "always_drops": false
+        },
+        {
+          "drop": {
+            "drop_type": "ITEM",
+            "item_id": "coin_silver",
+            "max_drop": 25,
+            "min_drop": 1
+          },
+          "probability": 30.0,
+          "is_unique": false,
+          "is_enabled": true,
+          "always_drops": false
+        },
+        {
+          "drop": {
+            "drop_type": "ITEM",
+            "item_id": "coin_copper",
+            "max_drop": 25,
+            "min_drop": 1
+          },
+          "probability": 50.0,
+          "is_unique": false,
+          "is_enabled": true,
+          "always_drops": false
+        }
+      ]
+    }
+  ]
+}

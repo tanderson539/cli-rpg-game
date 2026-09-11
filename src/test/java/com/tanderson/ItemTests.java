@@ -1,7 +1,7 @@
 package com.tanderson;
 
 import com.tanderson.items.Item;
-import com.tanderson.items.ItemFactory;
+import com.tanderson.data.factories.ItemFactory;
 import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;

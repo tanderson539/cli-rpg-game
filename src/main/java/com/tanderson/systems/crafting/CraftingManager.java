@@ -1,7 +1,7 @@
 package com.tanderson.systems.crafting;
 
 import com.tanderson.items.Item;
-import com.tanderson.items.ItemFactory;
+import com.tanderson.data.factories.ItemFactory;
 import com.tanderson.items.containers.SlottedItemContainer;
 
 public class CraftingManager {

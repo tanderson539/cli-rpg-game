@@ -1,6 +1,9 @@
 package com.tanderson.player;
 
+import com.tanderson.GameContext;
 import com.tanderson.player.skills.managers.MiningManager;
+import com.tanderson.systems.rds.RDSManager;
+import com.tanderson.systems.rds.RDSRandom;
 
 /**
  * Handles all data representing a player.
@@ -9,6 +12,7 @@ public class Player {
     private String playerName;
     private final PlayerSkills playerSkills;
     private final MiningManager miningManager;
+    private final RDSManager rds;
 
     private final PlayerInventory inventory;
 
@@ -18,11 +22,12 @@ public class Player {
      * Configured a MiningManager to handle any mining actions.
      * @param playerName A string name for the player.
      */
-    public Player(String playerName){
+    public Player(String playerName, RDSManager rds) {
         this.playerName = playerName;
         this.playerSkills = new PlayerSkills();
         this.inventory = new PlayerInventory(20);
-        this.miningManager = new MiningManager(this.playerSkills.getMiningSkill(), this.inventory);
+        this.rds = rds;
+        this.miningManager = new MiningManager(this.playerSkills.getMiningSkill(), this.inventory, this.rds);
     }
 
     /**
@@ -32,11 +37,12 @@ public class Player {
      * @param playerName A string name for the player.
      * @param playerSkills An object holding pre-configured player Skills. Allows for loading skill for testing or from a save.
      */
-    public Player(String playerName, PlayerSkills playerSkills){
+    public Player(String playerName, PlayerSkills playerSkills, RDSManager rds) {
         this.playerName = playerName;
         this.playerSkills = playerSkills;
         this.inventory = new PlayerInventory(20);
-        this.miningManager = new MiningManager(this.playerSkills.getMiningSkill(), this.inventory);
+        this.rds = rds;
+        this.miningManager = new MiningManager(this.playerSkills.getMiningSkill(), this.inventory, this.rds);
     }
 
     /**

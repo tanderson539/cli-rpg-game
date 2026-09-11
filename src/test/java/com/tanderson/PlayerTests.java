@@ -2,6 +2,8 @@ package com.tanderson;
 
 import com.tanderson.player.Player;
 import com.tanderson.player.PlayerSkills;
+import com.tanderson.systems.rds.RDSManager;
+import com.tanderson.systems.rds.RDSRandom;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -10,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("Player Test")
 public class PlayerTests {
 
-    public final Player p = new Player("Test Player");
+    public final Player p = new Player("Test Player", new RDSManager(new RDSRandom(1)));
 
     @Test
     @DisplayName("is instantiated with the correct properties.")
@@ -54,7 +56,7 @@ public class PlayerTests {
     @DisplayName("Can create a new player with specific totalXP and it will determine correct level and xp to next level")
     void testPlayerCreatingNewPlayer(){
         PlayerSkills skills = new PlayerSkills(90, 0, 0);
-        Player p2 = new Player("New Player", skills);
+        Player p2 = new Player("New Player", skills, new RDSManager(new RDSRandom(1)));
 
         assertEquals(90, p2.getPlayerSkills().getMiningSkill().getTotalXp());
         assertEquals(3, p2.getPlayerSkills().getMiningSkill().getCurrentLevel());

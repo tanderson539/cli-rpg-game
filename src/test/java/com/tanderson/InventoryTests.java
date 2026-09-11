@@ -1,6 +1,6 @@
 package com.tanderson;
 
-import com.tanderson.items.ItemFactory;
+import com.tanderson.data.factories.ItemFactory;
 import com.tanderson.player.PlayerInventory;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;

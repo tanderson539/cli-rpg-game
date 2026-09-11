@@ -1,7 +1,7 @@
 package com.tanderson.items.containers;
 
 import com.tanderson.items.Item;
-import com.tanderson.items.ItemFactory;
+import com.tanderson.data.factories.ItemFactory;
 import com.tanderson.items.ItemRecord;
 import com.tanderson.items.ItemRemovalState;
 import com.tanderson.items.components.StackableComponent;
@@ -252,7 +252,7 @@ public abstract class SlottedItemContainer implements ItemContainer {
         if (quantity == slot.getItemQuantity()) {
             slot.setItem(null);
         } else {
-            slot.setItem(new ItemRecord(itemRemoved, quantity - slot.getItemQuantity()));
+            slot.setItem(new ItemRecord(itemRemoved, slot.getItemQuantity() - quantity));
         }
 
         return ItemRemovalState.success(itemRemoved, quantity);

@@ -31,7 +31,6 @@ public class CommandDispatcher {
      * @return Returns a string output from the command. Commands can execute many functions, but must return a string.
      */
     public String dispatch(String cmd) {
-        // Trim input and split by one or more whitespace characters
         String[] tokens = cmd.trim().split("\\s+");
         if (tokens.length == 0 || tokens[0].isEmpty()) {
             return "Invalid command";

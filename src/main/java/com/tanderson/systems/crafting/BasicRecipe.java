@@ -1,8 +1,8 @@
 package com.tanderson.systems.crafting;
 
 import com.tanderson.items.Item;
-import com.tanderson.items.ItemFactory;
-import com.tanderson.items.components.DTOs.RecipeComponentDto;
+import com.tanderson.data.factories.ItemFactory;
+import com.tanderson.data.dto.recipes.RecipeDto;
 
 import java.util.ArrayList;
 
@@ -21,7 +21,7 @@ public class BasicRecipe implements CraftingRecipe {
         this.item_id = item_id;
     }
 
-    public BasicRecipe(RecipeComponentDto recipe) {
+    public BasicRecipe(RecipeDto recipe) {
         this.item_id = recipe.getItemId();
         this.quantityToProduce = recipe.getProduces();
         this.ingredients = new ArrayList<>();

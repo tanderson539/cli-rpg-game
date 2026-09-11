@@ -1,9 +1,7 @@
 package com.tanderson.items.components;
 
-import com.tanderson.items.ItemComponent;
-import com.tanderson.items.ItemFactory;
-import com.tanderson.items.components.DTOs.IngredientDto;
-import com.tanderson.items.components.DTOs.RecipeComponentDto;
+import com.tanderson.data.dto.components.IngredientDto;
+import com.tanderson.data.dto.recipes.RecipeDto;
 import com.tanderson.systems.crafting.BasicRecipe;
 import com.tanderson.systems.crafting.CraftingIngredient;
 
@@ -40,7 +38,7 @@ public class RecipeComponent implements ItemComponent {
      */
     private final List<CraftingIngredient> ingredients;
 
-    public RecipeComponent(RecipeComponentDto recipeComponentDto){
+    public RecipeComponent(RecipeDto recipeComponentDto){
         this.ingredients = this.parseCraftingIngredients(recipeComponentDto.getIngredients());
         this.produces = recipeComponentDto.getProduces();
         this.crafting_time = recipeComponentDto.getCraftTimeSeconds();
