@@ -73,17 +73,17 @@ public class Item {
         for (ItemComponentDto dto : dtos) {
             if (dto instanceof StackableComponentDto) {
                 components.put(StackableComponent.class, ItemComponentFactory.createFromDTO(dto));
-                ConsoleLogger.debug("Adding stackable component for item " + this.itemId + ": " + this.name);
+                ConsoleLogger.trace("Adding stackable component for item " + this.itemId + ": " + this.name);
             }
 
             if (dto instanceof EquippableComponentDto) {
                 components.put(EquippableComponent.class, ItemComponentFactory.createFromDTO(dto));
-                ConsoleLogger.debug("Adding equippable component for item " + this.itemId + ": " + this.name);
+                ConsoleLogger.trace("Adding equippable component for item " + this.itemId + ": " + this.name);
             }
 
             if (dto instanceof RecipeDto) {
                 components.put(RecipeComponent.class, ItemComponentFactory.createFromDTO(dto));
-                ConsoleLogger.debug("Adding recipe component for item " + this.itemId + ": " + this.name);
+                ConsoleLogger.trace("Adding recipe component for item " + this.itemId + ": " + this.name);
             }
         }
 

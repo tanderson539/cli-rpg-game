@@ -4,17 +4,17 @@ import com.tanderson.command.CommandDispatcher;
 import com.tanderson.command.RegisteredCommand;
 import com.tanderson.command.RegisteredSlashCommand;
 import com.tanderson.command.commands.Command;
+import com.tanderson.data.dto.settings.SettingsFileDto;
 import com.tanderson.data.factories.DropTableRegistry;
 import com.tanderson.data.factories.ItemFactory;
+import com.tanderson.data.factories.RecipeRegistry;
+import com.tanderson.data.loaders.SettingsDataLoader;
 import com.tanderson.display.Screen;
 import com.tanderson.log.ConsoleLogger;
 import com.tanderson.player.Player;
 import com.tanderson.systems.crafting.CraftingManager;
-import com.tanderson.data.factories.RecipeRegistry;
 import com.tanderson.systems.rds.RDSManager;
 import com.tanderson.systems.rds.RDSRandom;
-import com.tanderson.data.loaders.SettingsDataLoader;
-import com.tanderson.data.dto.settings.SettingsFileDto;
 import org.reflections.Reflections;
 
 import java.io.IOException;
@@ -36,23 +36,17 @@ public class Engine {
     private Screen screen;
     private SettingsFileDto settings;
 
+
     /**
      * Initializes the game by creating a new Player, crafting manager, RDSRandom, context,
      * command dispatcher, and screen objects.
      */
     public void gameInit() {
-        try {
-            SettingsDataLoader settingsDataLoader = new SettingsDataLoader();
-            this.settings = settingsDataLoader.loadSettings("src/main/resources/settings.json");
-            ConsoleLogger.changeLogLevel(this.settings.getLog_level());
-        } catch (IOException e) {
-            ConsoleLogger.error("Failed to load settings.json");
-            ConsoleLogger.error(e.getMessage());
-        }
 
         ItemFactory.initFactory();
         RecipeRegistry.initRegistry();
         DropTableRegistry.initRegistry();
+        this.settingsInit();
         this.craftingManager = new CraftingManager();
         this.rand = new RDSRandom();
         this.rdsManager = new RDSManager(rand);
@@ -125,6 +119,17 @@ public class Engine {
             } catch (Exception e) {
                 ConsoleLogger.error("Failed to instantiate " + slashCommandClass.getSimpleName() + ": " + e.getMessage());
             }
+        }
+    }
+
+    private void settingsInit() {
+        try {
+            SettingsDataLoader settingsDataLoader = new SettingsDataLoader();
+            this.settings = settingsDataLoader.loadSettings("src/main/resources/settings.json");
+            ConsoleLogger.changeLogLevel(this.settings.getLog_level());
+        } catch (IOException e) {
+            ConsoleLogger.error("Failed to load settings.json");
+            ConsoleLogger.error(e.getMessage());
         }
     }
 }

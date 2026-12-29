@@ -1,7 +1,5 @@
 package com.tanderson.player.skills.managers;
 
-import com.tanderson.GameContext;
-import com.tanderson.data.factories.DropTableRegistry;
 import com.tanderson.display.TextAreaAppender;
 import com.tanderson.items.ItemRecord;
 import com.tanderson.log.ConsoleLogger;
@@ -72,7 +70,7 @@ public class MiningManager {
 
             ConsoleLogger.info(out.toString());
 
-            TextAreaAppender.appendln(out.toString());
+            TextAreaAppender.append(out.toString());
         }
     }
 

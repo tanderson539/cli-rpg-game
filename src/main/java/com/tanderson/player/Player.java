@@ -1,9 +1,7 @@
 package com.tanderson.player;
 
-import com.tanderson.GameContext;
 import com.tanderson.player.skills.managers.MiningManager;
 import com.tanderson.systems.rds.RDSManager;
-import com.tanderson.systems.rds.RDSRandom;
 
 /**
  * Handles all data representing a player.
